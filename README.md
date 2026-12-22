@@ -1,77 +1,49 @@
 # BudgetBee
 
-BudgetBee is a personal finance manager built with React, Node.js, Express and MongoDB.
+BudgetBee is a personal finance app I built to help users manage their money. It allows users to track income and expenses, create budgets, and manage savings goals.
 
 ## Features
+- User signup and login
+- Track income and expenses
+- Add, edit, and delete transactions
+- Create monthly budgets
+- Manage spending categories
+- Set savings goals
+- View spending analytics
+- Get AI-based spending insights using Gemini
 
-- Signup and login with server-side sessions
-- Dashboard for income, expenses and balance
-- Add, edit and delete transactions
-- Monthly budgets
-- Custom and default categories
-- Savings goals and progress tracking
-- Spending analytics and optional Gemini-powered insights
-- Role-protected admin API
+## Tech Stack
+- React 18, Vite, JavaScript, CSS
+- Node.js and Express
+- MongoDB and Mongoose
+- React Router
+- Express Session and bcryptjs
+- Google Gemini API
 
-## Tech stack
+## Run Locally
 
-- Frontend: React 18, Vite, React Router, JavaScript, CSS
-- Backend: Node.js, Express 5, MongoDB, Mongoose
-- Authentication: express-session, connect-mongo, bcryptjs
-- AI insights: Google Gemini API (optional)
-
-## Project structure
-
-```text
-BudgetBee/
-├── client/
-│   └── src/
-│       ├── components/
-│       ├── context/
-│       └── pages/
-└── server/
-    ├── middleware/
-    ├── models/
-    ├── routes/
-    └── server.js
-```
-
-## Run locally
-
-### 1. Backend
-
+**Backend:**
 ```bash
 npm install
-cp server/.env.example server/.env
-```
-
-Set `MONGO_URI` and a long random `SESSION_SECRET` in `server/.env`.
-For AI insights, optionally set `GEMINI_API_KEY`.
-
-Start the backend from the project root:
-
-```bash
 node server/server.js
 ```
 
-The API runs at `http://localhost:5000` by default.
-
-### 2. Frontend
-
+**Frontend:**
 ```bash
 cd client
 npm install
-cp .env.example .env
 npm run dev
 ```
 
-The frontend runs at `http://localhost:5173` by default.
+Create a `.env` file inside the server folder and add your MongoDB connection string and session secret.
 
-## Security notes
+Frontend: `http://localhost:5173`
 
-- Authentication is stored in an HttpOnly server-side session cookie.
-- The backend derives the current user from the session; it does not trust user IDs from request bodies or query strings.
-- User-owned transactions, budgets, goals and custom categories are scoped to the authenticated user.
-- Admin endpoints require an authenticated admin session.
-- Password hashes are not returned by authentication endpoints.
-- Keep `.env` files out of Git. Use `.env.example` only for placeholder variable names.
+Backend: `http://localhost:5000`
+
+## Security
+- Server-side login sessions
+- Password hashing
+- User-specific data access
+- Protected admin routes
+- Private API keys stored in environment variables
