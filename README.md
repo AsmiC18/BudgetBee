@@ -42,7 +42,7 @@ GEMINI_API_KEY=your_gemini_api_key
 Start the backend:
 
 ```bash
-node server/server.js
+npm run dev
 ```
 
 **2. Frontend**
