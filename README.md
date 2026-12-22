@@ -65,12 +65,6 @@ Backend runs at `http://localhost:5000`.
 - **Database:** MongoDB Atlas
 
 ## Security
-- Server-side session-based authentication
-- Password hashing
-- User-specific access to financial data
-- Protected admin routes
-- API keys and database credentials stored in environment variables
-## Security
 - Server-side login sessions
 - Password hashing
 - User-specific data access
