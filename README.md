@@ -1,6 +1,8 @@
 # BudgetBee
 
-BudgetBee is a personal finance app I built to help users manage their money. It allows users to track income and expenses, create budgets, and manage savings goals.
+BudgetBee is a personal finance app I built to help users manage their money in one place. It helps track income and expenses, create budgets, and manage savings goals.
+
+**Live Demo:** https://budget-bee-eight.vercel.app
 
 ## Features
 - User signup and login
@@ -8,9 +10,9 @@ BudgetBee is a personal finance app I built to help users manage their money. It
 - Add, edit, and delete transactions
 - Create monthly budgets
 - Manage spending categories
-- Set savings goals
+- Set and track savings goals
 - View spending analytics
-- Get AI-based spending insights using Gemini
+- Get AI-based spending insights using Google Gemini
 
 ## Tech Stack
 - React 18, Vite, JavaScript, CSS
@@ -22,25 +24,52 @@ BudgetBee is a personal finance app I built to help users manage their money. It
 
 ## Run Locally
 
-**Backend:**
+**1. Backend**
+
 ```bash
 npm install
+```
+
+Create `server/.env` and add:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+SESSION_SECRET=your_secret
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Start the backend:
+
+```bash
 node server/server.js
 ```
 
-**Frontend:**
+**2. Frontend**
+
+Open another terminal:
+
 ```bash
 cd client
 npm install
 npm run dev
 ```
 
-Create a `.env` file inside the server folder and add your MongoDB connection string and session secret.
+Open `http://localhost:5173` in your browser.
 
-Frontend: `http://localhost:5173`
+Backend runs at `http://localhost:5000`.
 
-Backend: `http://localhost:5000`
+## Deployment
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB Atlas
 
+## Security
+- Server-side session-based authentication
+- Password hashing
+- User-specific access to financial data
+- Protected admin routes
+- API keys and database credentials stored in environment variables
 ## Security
 - Server-side login sessions
 - Password hashing
